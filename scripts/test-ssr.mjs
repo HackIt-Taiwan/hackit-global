@@ -33,6 +33,15 @@ for (const locale of api.LOCALES) {
 
   assert.equal(api.QUOTES[locale].length, 16);
   assert.equal(api.PHOTO_ALTS[locale].length, 42);
+  const campfireReplacement = page.match(
+    /<figure[^>]*data-photo-index="33"[^>]*>[\s\S]*?<\/figure>/,
+  )?.[0];
+  assert.match(
+    campfireReplacement,
+    /src="(?:\/)?assets\/wall-11\.[a-f0-9]+\.webp"/,
+  );
+  assert(campfireReplacement.includes(api.PHOTO_ALTS[locale][33]));
+  assert.doesNotMatch(page, /wall-34\./);
   assert.equal(d.missionSections.length, 9);
   assert(page.includes('lang="' + locale + '"'));
   assert(page.includes('<base href="/">'));
