@@ -41,13 +41,12 @@ assert.equal(
   true,
   "Credential-bearing original must remain replaced.",
 );
-assert.equal(
-  (await readFile(new URL("source/static/assets/wall-06.webp", root))).equals(
-    await readFile(new URL("source/static/assets/wall-03.webp", root)),
-  ),
-  true,
-  "Second credential-bearing original must remain replaced.",
-);
+const removed = /^(?:event-3|wall-(?:03|06|34|35|42))\./;
+for (const dir of ["source/static/assets/", "dist/public/assets/"]) {
+  assert(
+    !(await readdir(new URL(dir, root))).some((file) => removed.test(file)),
+  );
+}
 console.log(
   "Publication-boundary regressions passed: one active map region, no unsafe DOM/debug globals, allowlisted fingerprinted build, no private source files, safe photo replacement.",
 );

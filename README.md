@@ -49,7 +49,7 @@ The build composes the maintained template, prerenders four locale routes, finge
 
 Do not hand-edit generated `source/static/index.html`, its locale subdirectories, or `dist/`. Keep template copy, runtime dictionaries, reference fixtures, image dimensions, and indexed photo descriptions aligned. Preserve complete mission paragraphs, the formula, all 16 curated quotations, all three full stories, and their rendering labels. Layout accommodates their natural text height.
 
-The wall has 42 photo slots and 39 distinct photographs. Two originals containing visible venue credentials were replaced with safe authentic images from the same events. A withdrawn Campfire photo also reuses an approved shot of an in-progress game. Replacements and localized descriptions are regression-checked. Do not restore the originals or include credentials in documentation or evidence.
+The wall has 42 photo slots and 36 distinct photographs. Two originals containing visible venue credentials were replaced with safe authentic images from the same events. Withdrawn photos are replaced with approved photos of the same events, prioritizing work and wider views of the venue. Replacements and localized descriptions are regression-checked. Do not restore the originals or include credentials in documentation or evidence.
 
 ## Runtime and verification
 
