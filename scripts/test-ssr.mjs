@@ -33,15 +33,29 @@ for (const locale of api.LOCALES) {
 
   assert.equal(api.QUOTES[locale].length, 16);
   assert.equal(api.PHOTO_ALTS[locale].length, 42);
-  const campfireReplacement = page.match(
-    /<figure[^>]*data-photo-index="33"[^>]*>[\s\S]*?<\/figure>/,
+  for (const [index, asset] of [
+    [2, "09"],
+    [5, "39"],
+    [33, "11"],
+    [34, "38"],
+    [41, "27"],
+  ]) {
+    const card = page.match(
+      new RegExp(
+        `<figure[^>]*data-photo-index="${index}"[^>]*>[\\s\\S]*?</figure>`,
+      ),
+    )?.[0];
+    assert.match(
+      card,
+      new RegExp(`src="(?:/)?assets/wall-${asset}\\.[a-f0-9]+\\.webp"`),
+    );
+    assert(card.includes(api.PHOTO_ALTS[locale][index]));
+  }
+  const campfireTile = page.match(
+    /<figure[^>]*data-image="3"[^>]*>[\s\S]*?<\/figure>/,
   )?.[0];
-  assert.match(
-    campfireReplacement,
-    /src="(?:\/)?assets\/wall-11\.[a-f0-9]+\.webp"/,
-  );
-  assert(campfireReplacement.includes(api.PHOTO_ALTS[locale][33]));
-  assert.doesNotMatch(page, /wall-34\./);
+  assert.match(campfireTile, /assets\/wall-09\.[a-f0-9]+\.webp/);
+  assert.doesNotMatch(page, /(?:event-3|wall-(?:03|06|34|35|42))\./);
   assert.equal(d.missionSections.length, 9);
   assert(page.includes('lang="' + locale + '"'));
   assert(page.includes('<base href="/">'));
