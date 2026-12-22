@@ -1,7 +1,7 @@
 # Official Docker Hub multi-platform Node 24 LTS index, verified 2026-11-02:
 # https://registry-1.docker.io/v2/library/node/manifests/24-bookworm-slim
 # Refresh this digest deliberately when applying Node/Debian security updates.
-FROM node:24-bookworm-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c AS build
+FROM node:25-bookworm-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS build
 WORKDIR /build
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv ca-certificates \
